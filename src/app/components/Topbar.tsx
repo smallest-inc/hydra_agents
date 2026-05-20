@@ -63,7 +63,7 @@ export default function Topbar(props: TopbarProps) {
 
       <div className="ml-auto flex items-center gap-2">
         <a
-          href="https://github.com/hiteshwadhwani/hydra-realtime-demo"
+          href="https://github.com/smallest-inc/hydra_agents"
           target="_blank"
           rel="noreferrer"
           className="text-[11px] font-mono uppercase tracking-widest text-ink-400 hover:text-ink-100 px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition"

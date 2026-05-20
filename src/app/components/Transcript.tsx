@@ -24,7 +24,7 @@ export default function Transcript({ bubbles }: TranscriptProps) {
       <div className="px-4 py-3 border-b border-white/[0.06] flex items-center gap-2">
         <div className="h-2 w-2 rounded-full bg-brand-400 animate-pulse" />
         <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-ink-300">
-          Transcript
+          Conversation
         </span>
         <span className="ml-auto text-[10px] font-mono text-ink-400">
           {bubbles.length} turn{bubbles.length === 1 ? "" : "s"}
@@ -72,11 +72,13 @@ function BubbleView({ b }: { b: TranscriptBubble }) {
           </div>
           <div className={clsx(!b.text && "text-ink-300/60 italic text-xs")}>
             {b.text ||
-              (b.status === "in_progress" ? (
-                <span className="shimmer-text">listening…</span>
-              ) : (
-                "(no transcript)"
-              ))}
+              (b.status === "in_progress"
+                ? isUser
+                  ? "spoke an audio turn…"
+                  : "responding with audio…"
+                : isUser
+                  ? "audio turn"
+                  : "audio response")}
           </div>
         </div>
         {b.toolCalls && b.toolCalls.length > 0 && (

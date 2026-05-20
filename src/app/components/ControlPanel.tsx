@@ -68,7 +68,7 @@ export default function ControlPanel(props: ControlPanelProps) {
             value={props.wsUrl}
             onChange={(e) => props.onChangeWsUrl(e.target.value)}
             spellCheck={false}
-            placeholder="wss://api.dev.smallest.ai/waves/v1/s2s?model=hydra"
+            placeholder="wss://api.smallest.ai/waves/v1/s2s?model=hydra"
           />
         </section>
 

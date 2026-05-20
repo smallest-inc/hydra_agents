@@ -25,13 +25,13 @@ export default function Topbar(props: TopbarProps) {
   const live = props.status === "open";
 
   return (
-    <div className="h-14 flex-shrink-0 flex items-center gap-4 px-5 border-b border-white/[0.06] bg-ink-950/40 backdrop-blur-xl">
+    <div className="h-14 flex-shrink-0 flex items-center gap-4 px-5 border-b border-ink-700 bg-ink-950">
       <div className="flex items-center gap-3">
-        <div className="h-7 w-7 rounded-xl bg-gradient-to-br from-brand-400 via-fuchsia-400 to-accent-500 grid place-items-center text-[11px] font-bold text-white shadow-[0_8px_30px_-8px_rgba(79,107,255,0.7)]">
+        <div className="h-7 w-7 border border-ink-600 bg-ink-900 grid place-items-center text-[11px] font-mono font-semibold text-ink-100">
           H
         </div>
         <div className="leading-tight">
-          <div className="text-sm font-semibold tracking-tight">
+          <div className="text-sm font-mono font-semibold tracking-tight text-ink-100">
             Hydra <span className="text-ink-400 font-normal">Realtime</span>
           </div>
           <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-400">
@@ -43,12 +43,12 @@ export default function Topbar(props: TopbarProps) {
       <div className="flex items-center gap-2 ml-2">
         <span
           className={clsx(
-            "h-2 w-2 rounded-full",
-            live && "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)] animate-pulse",
-            props.status === "connecting" && "bg-amber-400 animate-pulse",
+            "h-2 w-2",
+            live && "bg-ink-100 animate-pulse",
+            props.status === "connecting" && "bg-ink-300 animate-pulse",
             (props.status === "closed" || props.status === "idle") &&
-              "bg-ink-400",
-            props.status === "error" && "bg-rose-400 animate-pulse",
+              "bg-ink-600",
+            props.status === "error" && "bg-ink-400 animate-pulse",
           )}
         />
         <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-ink-300">
@@ -66,7 +66,7 @@ export default function Topbar(props: TopbarProps) {
           href="https://github.com/smallest-inc/hydra_agents"
           target="_blank"
           rel="noreferrer"
-          className="text-[11px] font-mono uppercase tracking-widest text-ink-400 hover:text-ink-100 px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition"
+          className="text-[11px] font-mono uppercase tracking-widest text-ink-400 hover:text-ink-100 px-3 py-1.5 border border-ink-700 hover:border-ink-500 transition"
         >
           GitHub
         </a>

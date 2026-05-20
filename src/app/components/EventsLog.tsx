@@ -91,8 +91,8 @@ export default function EventsLog({ events, onClear }: EventsLogProps) {
 
   return (
     <div className="flex flex-col h-full min-h-0">
-      <div className="px-4 py-3 border-b border-white/[0.06] flex items-center gap-3">
-        <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+      <div className="px-4 py-3 border-b border-ink-700 flex items-center gap-3">
+        <div className="h-2 w-2 bg-ink-100 animate-pulse" />
         <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-ink-300">
           Events
         </span>
@@ -101,12 +101,12 @@ export default function EventsLog({ events, onClear }: EventsLogProps) {
             type="checkbox"
             checked={showAudio}
             onChange={(e) => setShowAudio(e.target.checked)}
-            className="accent-brand-400"
+            className="accent-ink-100"
           />
           show audio
         </label>
         <button
-          className="text-[10px] font-mono uppercase tracking-widest text-ink-400 hover:text-ink-100 border border-white/10 rounded-md px-2 py-0.5"
+          className="text-[10px] font-mono uppercase tracking-widest text-ink-400 hover:text-ink-100 border border-ink-700 hover:border-ink-500 px-2 py-0.5"
           onClick={onClear}
         >
           clear
@@ -124,17 +124,17 @@ export default function EventsLog({ events, onClear }: EventsLogProps) {
               className={clsx(
                 "w-full text-left grid grid-cols-[18px_56px_180px_1fr] gap-2 px-3 py-1 items-baseline border-l-2 transition",
                 e.dir === "out"
-                  ? "border-brand-400/70 hover:bg-brand-400/[0.04]"
-                  : "border-white/[0.06] hover:bg-white/[0.03]",
-                isErr && "bg-rose-500/[0.08] border-rose-400/60",
-                selected?.id === e.id && "bg-white/[0.05]",
+                  ? "border-ink-300 hover:bg-ink-800"
+                  : "border-ink-700 hover:bg-ink-900",
+                isErr && "bg-ink-800 border-ink-100",
+                selected?.id === e.id && "bg-ink-800",
               )}
             >
               <span
                 className={clsx(
                   "text-center font-semibold",
-                  e.dir === "out" ? "text-brand-300" : "text-ink-400",
-                  isErr && "text-rose-300",
+                  e.dir === "out" ? "text-ink-100" : "text-ink-400",
+                  isErr && "text-ink-100",
                 )}
               >
                 {e.dir === "out" ? "→" : "←"}
@@ -145,7 +145,7 @@ export default function EventsLog({ events, onClear }: EventsLogProps) {
               <span
                 className={clsx(
                   "truncate",
-                  isErr ? "text-rose-200" : "text-ink-100",
+                  isErr ? "text-ink-100" : "text-ink-100",
                 )}
               >
                 {e.type}
@@ -164,8 +164,8 @@ export default function EventsLog({ events, onClear }: EventsLogProps) {
       </div>
 
       {selected && (
-        <div className="border-t border-white/[0.07] bg-ink-950/80 max-h-[180px] overflow-y-auto scroll">
-          <div className="px-3 py-1.5 flex items-center gap-2 border-b border-white/[0.06]">
+        <div className="border-t border-ink-700 bg-ink-950 max-h-[180px] overflow-y-auto scroll">
+          <div className="px-3 py-1.5 flex items-center gap-2 border-b border-ink-700">
             <span className="text-[10px] font-mono uppercase tracking-widest text-ink-300">
               {selected.dir === "out" ? "sent" : "received"} · {selected.type}
             </span>

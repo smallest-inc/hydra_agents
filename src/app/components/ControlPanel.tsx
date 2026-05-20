@@ -30,8 +30,8 @@ export default function ControlPanel(props: ControlPanelProps) {
   const preset = findPreset(props.agentId);
   return (
     <div className="flex flex-col h-full min-h-0">
-      <div className="px-4 py-3 border-b border-white/[0.06] flex items-center gap-2">
-        <div className="h-2 w-2 rounded-full bg-brand-400" />
+      <div className="px-4 py-3 border-b border-ink-700 flex items-center gap-2">
+        <div className="h-2 w-2 bg-ink-300" />
         <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-ink-300">
           Configuration
         </span>
@@ -47,7 +47,7 @@ export default function ControlPanel(props: ControlPanelProps) {
               reset to preset
             </button>
           </div>
-          <div className="rounded-xl border border-white/10 bg-ink-900/60 px-3 py-2.5 flex items-center gap-3">
+          <div className="border border-ink-700 bg-ink-950 px-3 py-2.5 flex items-center gap-3">
             <span className="text-xl">{preset.emoji}</span>
             <div className="min-w-0">
               <div className="text-sm text-ink-100">{preset.name}</div>
@@ -56,20 +56,6 @@ export default function ControlPanel(props: ControlPanelProps) {
               </div>
             </div>
           </div>
-        </section>
-
-        <section>
-          <label className="label" htmlFor="ws-url">
-            websocket url
-          </label>
-          <input
-            id="ws-url"
-            className="input font-mono text-[12px]"
-            value={props.wsUrl}
-            onChange={(e) => props.onChangeWsUrl(e.target.value)}
-            spellCheck={false}
-            placeholder="wss://api.smallest.ai/waves/v1/s2s?model=hydra"
-          />
         </section>
 
         <section>
@@ -123,24 +109,41 @@ export default function ControlPanel(props: ControlPanelProps) {
         </section>
 
         <section>
-          <label className="flex items-center gap-2 text-sm cursor-pointer text-ink-200">
-            <input
-              type="checkbox"
-              className="accent-brand-400"
-              checked={props.generateInitialResponse}
-              onChange={(e) => props.onToggleInitialResponse(e.target.checked)}
-            />
-            agent speaks first
-            <span className="text-[11px] text-ink-400">
-              (LLM-generated greeting on connect)
-            </span>
-          </label>
+          <div className="flex items-start gap-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={props.generateInitialResponse}
+              onClick={() =>
+                props.onToggleInitialResponse(!props.generateInitialResponse)
+              }
+              className={`relative h-5 w-9 flex-shrink-0 border transition-colors ${
+                props.generateInitialResponse
+                  ? "bg-ink-100 border-ink-100"
+                  : "bg-ink-900 border-ink-600"
+              }`}
+            >
+              <span
+                className={`absolute top-0.5 h-3.5 w-3.5 transition-transform ${
+                  props.generateInitialResponse
+                    ? "translate-x-[18px] bg-ink-950"
+                    : "translate-x-0.5 bg-ink-300"
+                }`}
+              />
+            </button>
+            <div className="leading-tight">
+              <div className="text-sm text-ink-200">agent speaks first</div>
+              <div className="text-[11px] text-ink-400">
+                LLM-generated greeting on connect
+              </div>
+            </div>
+          </div>
         </section>
 
         {preset.tools.length > 0 && (
           <section>
             <span className="label">tools</span>
-            <div className="rounded-xl border border-white/10 bg-ink-900/60 px-3 py-2.5">
+            <div className="border border-ink-700 bg-ink-950 px-3 py-2.5">
               <div className="text-[11px] text-ink-300 mb-1.5">
                 {preset.tools.length} client-side tool
                 {preset.tools.length === 1 ? "" : "s"} attached.

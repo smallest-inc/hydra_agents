@@ -21,9 +21,8 @@ const STATE_LABEL: Record<OrbState, string> = {
 };
 
 export default function Orb({ state, level, onClick, label }: OrbProps) {
-  const scale = 1 + level * 0.08;
-  const haloScale = 1 + level * 0.32;
-  const ringOpacity = state === "idle" ? 0.25 : 0.6 + level * 0.3;
+  const scale = 1 + level * 0.06;
+  const ringOpacity = state === "idle" ? 0.25 : 0.5 + level * 0.3;
 
   return (
     <div className="relative flex flex-col items-center justify-center select-none">
@@ -31,36 +30,10 @@ export default function Orb({ state, level, onClick, label }: OrbProps) {
         className="relative h-[260px] w-[260px] flex items-center justify-center cursor-pointer"
         onClick={onClick}
       >
-        {/* ambient ring */}
         <div
-          className={clsx(
-            "orb-ring transition-opacity duration-300",
-            state !== "idle" && "animate-orb-spin",
-          )}
-          style={{
-            opacity: ringOpacity,
-            transform: `scale(${haloScale})`,
-            transition: "transform 80ms linear",
-          }}
+          className="orb-ring transition-opacity duration-300"
+          style={{ opacity: ringOpacity }}
         />
-        {/* halo */}
-        <div
-          className="absolute rounded-full"
-          style={{
-            inset: -20,
-            background:
-              state === "speaking"
-                ? "radial-gradient(circle, rgba(61,217,166,0.35), transparent 70%)"
-                : state === "listening"
-                  ? "radial-gradient(circle, rgba(79,107,255,0.35), transparent 70%)"
-                  : "radial-gradient(circle, rgba(125,60,220,0.25), transparent 70%)",
-            filter: "blur(20px)",
-            opacity: state === "idle" ? 0.2 : 0.7,
-            transform: `scale(${1 + level * 0.4})`,
-            transition: "transform 80ms linear, opacity 200ms ease",
-          }}
-        />
-        {/* core orb */}
         <div
           className={clsx(
             "orb-core h-[200px] w-[200px]",
@@ -76,8 +49,7 @@ export default function Orb({ state, level, onClick, label }: OrbProps) {
             transition: "transform 80ms linear",
           }}
         />
-        {/* tiny center dot to anchor the eye */}
-        <div className="absolute h-1.5 w-1.5 rounded-full bg-white/70 shadow-[0_0_18px_rgba(255,255,255,0.7)] pointer-events-none" />
+        <div className="absolute h-1.5 w-1.5 bg-ink-100 pointer-events-none" />
       </div>
 
       <div className="mt-8 text-center">

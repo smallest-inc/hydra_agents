@@ -1,6 +1,6 @@
 # Hydra Realtime Demo
 
-A reference web client for **Smallest.ai's Hydra realtime voice API** — built with Next.js 15, React 19, and Tailwind. Inspired by OpenAI's [openai-realtime-agents](https://github.com/openai/openai-realtime-agents), adapted to Hydra's OpenAI-Realtime-shaped wire protocol.
+A reference web client for **Smallest.ai's Hydra** — a full-duplex speech-to-speech model. You stream microphone audio in, Hydra streams spoken response audio back. Built with Next.js 15, React 19, and Tailwind.
 
 Talk to Hydra in your browser, watch every WebSocket frame as it lands, and switch between multi-agent presets that wire up client-side tools.
 
@@ -198,7 +198,7 @@ Your users connect their browser directly to Hydra; their API key never touches 
 
 - **Hydra source** — [`smallest-inc/phonon-uv`](https://github.com/smallest-inc/phonon-uv) — `hydra/` directory.
 - **Wire protocol reference** — [`hydra/events.py`](https://github.com/smallest-inc/phonon-uv/blob/main/hydra/events.py).
-- **OpenAI Realtime parity** — Hydra mirrors OpenAI's Realtime API event names where the semantics overlap, so most realtime clients port over with light edits to the connect URL + event names that diverge (`response.output_audio_transcript.delta` vs OpenAI's `response.audio_transcript.delta`, etc.).
+- **Full event reference** — every wire event lives in [`hydra/events.py`](https://github.com/smallest-inc/phonon-uv/blob/main/hydra/events.py); the TypeScript mirror in `src/app/types.ts` stays in sync.
 
 ---
 

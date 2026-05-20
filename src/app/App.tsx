@@ -6,7 +6,6 @@ import ControlPanel from "./components/ControlPanel";
 import EventsLog from "./components/EventsLog";
 import Orb from "./components/Orb";
 import Topbar from "./components/Topbar";
-import Transcript from "./components/Transcript";
 import {
   AGENT_PRESETS,
   DEFAULT_AGENT_ID,
@@ -143,11 +142,6 @@ export default function App() {
         {/* center */}
         <main className="flex flex-col min-h-0 gap-3">
           <div className="glass-strong flex-1 min-h-0 flex flex-col items-center justify-center relative overflow-hidden">
-            <div className="absolute inset-0 pointer-events-none opacity-60"
-                 style={{
-                   background:
-                     "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(79,107,255,0.12), transparent 70%)",
-                 }} />
             <Orb
               state={session.state.orb}
               level={session.state.level}
@@ -161,22 +155,19 @@ export default function App() {
               }
             />
             {session.state.lastError && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] text-rose-300 font-mono">
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] text-ink-300 font-mono">
                 {session.state.lastError}
               </div>
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 h-[42%] min-h-0">
-            <div className="glass overflow-hidden">
-              <Transcript bubbles={session.state.transcript} />
-            </div>
-            <div className="glass overflow-hidden flex flex-col">
-              <div className="flex border-b border-white/[0.06]">
+          <div className="h-[42%] min-h-0">
+            <div className="glass overflow-hidden flex flex-col h-full">
+              <div className="flex border-b border-ink-700">
                 <button
                   className={`flex-1 py-2.5 text-[11px] font-mono uppercase tracking-widest border-b-2 transition ${
                     showLog
-                      ? "text-ink-100 border-brand-400"
+                      ? "text-ink-100 border-ink-100"
                       : "text-ink-400 border-transparent hover:text-ink-200"
                   }`}
                   onClick={() => setShowLog(true)}
@@ -186,7 +177,7 @@ export default function App() {
                 <button
                   className={`flex-1 py-2.5 text-[11px] font-mono uppercase tracking-widest border-b-2 transition ${
                     !showLog
-                      ? "text-ink-100 border-brand-400"
+                      ? "text-ink-100 border-ink-100"
                       : "text-ink-400 border-transparent hover:text-ink-200"
                   }`}
                   onClick={() => setShowLog(false)}
@@ -225,7 +216,7 @@ export default function App() {
         </aside>
       </div>
 
-      <div className="flex-shrink-0 px-5 py-2 border-t border-white/[0.06] bg-ink-950/40 backdrop-blur-xl flex items-center gap-4 text-[11px] font-mono text-ink-400">
+      <div className="flex-shrink-0 px-5 py-2 border-t border-ink-700 bg-ink-950 flex items-center gap-4 text-[11px] font-mono text-ink-400">
         <span>
           {AGENT_PRESETS.length} presets · {preset.tools.length} tool
           {preset.tools.length === 1 ? "" : "s"} active
@@ -250,7 +241,7 @@ function QuickStart({ wsUrl }: { wsUrl: string }) {
       <p>
         <span className="text-ink-100 font-semibold">Hydra</span> is
         Smallest.ai&apos;s realtime speech-to-speech API. Every frame is JSON
-        over WebSocket — modelled after OpenAI&apos;s Realtime API.
+        over WebSocket.
       </p>
       <ol className="list-decimal pl-5 space-y-2">
         <li>
@@ -264,13 +255,13 @@ function QuickStart({ wsUrl }: { wsUrl: string }) {
       </ol>
       <div>
         <div className="label">endpoint</div>
-        <pre className="rounded-lg bg-ink-950/70 border border-white/10 p-2 text-[11px] overflow-x-auto scroll">
+        <pre className="bg-ink-950 border border-ink-700 p-2 text-[11px] overflow-x-auto scroll">
           {wsUrl}
         </pre>
       </div>
       <div>
         <div className="label">handshake</div>
-        <pre className="rounded-lg bg-ink-950/70 border border-white/10 p-2 text-[11px] overflow-x-auto scroll whitespace-pre">{`server → { "type": "session.created", "session_id": "…" }
+        <pre className="bg-ink-950 border border-ink-700 p-2 text-[11px] overflow-x-auto scroll whitespace-pre">{`server → { "type": "session.created", "session_id": "…" }
 client → { "type": "session.configure", "session": { ... } }
 server → { "type": "session.configured", "session": { ... } }
 client → { "type": "input_audio_buffer.append", "audio": "<b64 pcm16>" }
@@ -280,7 +271,7 @@ server → { "type": "response.output_audio.delta", "delta": "<b64 pcm16>" }
       <p className="text-ink-400">
         Full event reference: see{" "}
         <a
-          className="text-brand-300 hover:underline"
+          className="text-ink-100 underline underline-offset-2 hover:text-ink-200"
           href="https://github.com/smallest-inc/phonon-uv/blob/main/hydra/events.py"
           target="_blank"
           rel="noreferrer"

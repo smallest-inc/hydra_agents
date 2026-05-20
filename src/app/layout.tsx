@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07060F",
+  themeColor: "#1f1f1f",
   width: "device-width",
   initialScale: 1,
 };
@@ -24,11 +24,16 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
-          href="https://rsms.me/"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
         />
-        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap"
+        />
       </head>
       <body>{children}</body>
     </html>

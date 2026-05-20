@@ -1,9 +1,8 @@
 /**
  * Thin wrapper around the Hydra WebSocket.
  *
- * Hydra is OpenAI-Realtime-shaped — every frame is JSON, every event is
- * keyed by `type`. This class hides the JSON.parse/stringify dance and
- * dispatches typed events to listeners.
+ * Every frame is JSON, every event is keyed by `type`. This class hides
+ * the JSON.parse/stringify dance and dispatches typed events to listeners.
  *
  * Connection target (production):
  *   wss://api.smallest.ai/waves/v1/s2s?model=hydra&api_key=<KEY>

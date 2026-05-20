@@ -31,7 +31,6 @@ export interface ItemContent {
 
 export interface ConversationItem {
   id: string;
-  object?: "realtime.item";
   type: ItemType;
   role?: Role;
   status?: ItemStatus;

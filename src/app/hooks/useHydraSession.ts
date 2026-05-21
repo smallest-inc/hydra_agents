@@ -71,18 +71,36 @@ export function useHydraSession() {
   const responseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputLevelRef = useRef(0);
   const animFrameRef = useRef<number | null>(null);
+  // Server says "response done" the moment generation finishes — but audio
+  // is delivered ~10x faster than realtime, so the user is still hearing it
+  // for several more seconds. We hold the "speaking" orb until playback
+  // actually drains (no buffers queued or playing).
+  const pendingResponseDoneRef = useRef(false);
 
-  // ─── level animation loop ──────────────────────────────────────────────
+  // ─── level + orb-drain animation loop ──────────────────────────────────
   useEffect(() => {
     const tick = () => {
-      const playLevel = playbackRef.current?.level() ?? 0;
-      const speaking = playbackRef.current?.isPlaying() ?? false;
-      const level = speaking
-        ? playLevel
-        : inputLevelRef.current;
-      setState((s) =>
-        Math.abs(s.level - level) < 0.005 ? s : { ...s, level },
-      );
+      const playback = playbackRef.current;
+      const playLevel = playback?.level() ?? 0;
+      const speaking = playback?.isPlaying() ?? false;
+      const level = speaking ? playLevel : inputLevelRef.current;
+      setState((s) => {
+        let next = s;
+        if (Math.abs(s.level - level) >= 0.005) {
+          next = next === s ? { ...s, level } : { ...next, level };
+        }
+        // Deferred orb drain: response.done fired earlier, but we held
+        // "speaking" until playback finished. Flip once the queue is empty.
+        if (
+          pendingResponseDoneRef.current &&
+          !speaking &&
+          (s.orb === "speaking" || s.orb === "thinking")
+        ) {
+          pendingResponseDoneRef.current = false;
+          next = next === s ? { ...s, orb: "connected" } : { ...next, orb: "connected" };
+        }
+        return next;
+      });
       animFrameRef.current = requestAnimationFrame(tick);
     };
     animFrameRef.current = requestAnimationFrame(tick);
@@ -198,6 +216,9 @@ export function useHydraSession() {
           return;
 
         case "input_audio_buffer.speech_started":
+          // User barged in (or first turn). Cancel any pending drain so we
+          // don't accidentally flip to "connected" mid-listening.
+          pendingResponseDoneRef.current = false;
           setOrb("listening");
           playbackRef.current?.stop();
           return;
@@ -246,12 +267,16 @@ export function useHydraSession() {
         }
 
         case "response.created":
-          setOrb("speaking");
+          // Don't flip to "speaking" yet — no audio has been scheduled.
+          // Stay in "thinking" until the first output_audio.delta arrives.
           return;
         case "response.output_audio.delta": {
           const e = evt as { delta: string };
           if (e.delta) {
             playbackRef.current?.play(b64ToArrayBuffer(e.delta));
+            // First chunk for this response — now we can safely show
+            // "speaking" because audio is queued on the AudioContext.
+            setOrb("speaking");
           }
           return;
         }
@@ -274,7 +299,24 @@ export function useHydraSession() {
               });
             }
           }
-          setOrb("connected");
+          // Hold the orb on "speaking" until playback actually drains.
+          // Server-side generation is ~10x faster than realtime — flipping
+          // here would show "connected" while ~5s of audio is still queued.
+          // The animation tick checks playback.isPlaying() and flips when
+          // the AudioContext has nothing left to play.
+          //
+          // Exception: if the response was cancelled/interrupted (which
+          // already stopped playback) or no audio ever played (e.g. a
+          // tool-only turn), isPlaying() will already be false and the
+          // next tick will flip immediately — so this works for both
+          // cases without special-casing.
+          if (!playbackRef.current?.isPlaying()) {
+            // No audio in flight — flip now to avoid a one-frame "speaking"
+            // flash on tool-only / failed turns.
+            setOrb("connected");
+          } else {
+            pendingResponseDoneRef.current = true;
+          }
           return;
         }
 
@@ -446,6 +488,7 @@ export function useHydraSession() {
     playbackRef.current?.stop();
     playbackRef.current = null;
     fnCallsRef.current = {};
+    pendingResponseDoneRef.current = false;
     setState((s) => ({
       ...s,
       status: "closed",

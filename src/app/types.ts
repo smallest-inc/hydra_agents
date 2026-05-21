@@ -1,13 +1,3 @@
-/**
- * Hydra wire-protocol types — mirrors hydra/events.py
- *
- * Keep in sync with:
- *   https://github.com/smallestai/phonon-uv/blob/main/hydra/events.py
- *
- * Note: only the events the demo actually consumes/sends are typed here.
- * The wire is JSON, so unknown fields are simply ignored.
- */
-
 export type AudioFormat = "pcm16";
 export type Role = "user" | "assistant" | "system";
 export type ItemType = "message" | "function_call" | "function_call_output";
@@ -62,10 +52,22 @@ export interface SessionConfig {
 // ── Client → Server ─────────────────────────────────────────────────────
 export type ClientEvent =
   | { type: "session.configure"; event_id?: string; session: SessionConfig }
-  | { type: "session.update"; event_id?: string; session: { tools?: ToolDef[] } }
+  | {
+      type: "session.update";
+      event_id?: string;
+      session: { tools?: ToolDef[] };
+    }
   | { type: "input_audio_buffer.append"; event_id?: string; audio: string }
-  | { type: "conversation.item.create"; event_id?: string; item: Record<string, unknown> }
-  | { type: "response.create"; event_id?: string; response?: Record<string, unknown> }
+  | {
+      type: "conversation.item.create";
+      event_id?: string;
+      item: Record<string, unknown>;
+    }
+  | {
+      type: "response.create";
+      event_id?: string;
+      response?: Record<string, unknown>;
+    }
   | { type: "response.cancel"; event_id?: string; response_id?: string };
 
 // ── Server → Client ─────────────────────────────────────────────────────
@@ -80,7 +82,11 @@ export interface ErrorPayload {
 export type ServerEvent =
   | { type: "session.created"; event_id: string; session_id: string }
   | { type: "session.configured"; event_id: string; session: SessionConfig }
-  | { type: "session.updated"; event_id: string; session: Record<string, unknown> }
+  | {
+      type: "session.updated";
+      event_id: string;
+      session: Record<string, unknown>;
+    }
   | {
       type: "input_audio_buffer.speech_started";
       event_id: string;

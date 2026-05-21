@@ -190,18 +190,6 @@ npm run build
 # any static host (Vercel, Cloudflare Pages, Netlify, S3+CloudFront…)
 ```
 
-Your users connect their browser directly to Hydra; their API key never touches your servers.
-
----
-
-## Related
-
-- **Hydra source** — [`smallest-inc/phonon-uv`](https://github.com/smallest-inc/phonon-uv) — `hydra/` directory.
-- **Wire protocol reference** — [`hydra/events.py`](https://github.com/smallest-inc/phonon-uv/blob/main/hydra/events.py).
-- **Full event reference** — every wire event lives in [`hydra/events.py`](https://github.com/smallest-inc/phonon-uv/blob/main/hydra/events.py); the TypeScript mirror in `src/app/types.ts` stays in sync.
-
----
-
 ## License
 
 MIT — go build cool things with realtime voice.

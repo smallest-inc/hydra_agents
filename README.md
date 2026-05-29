@@ -52,7 +52,7 @@ Your key is persisted to `localStorage` so you only have to enter it once per br
 
 ## Wire protocol — at a glance
 
-Every frame is JSON. Events are discriminated by `type`. The full Python source of truth lives in [`hydra/events.py`](https://github.com/smallest-inc/phonon-uv/blob/main/hydra/events.py).
+Every frame is JSON. Events are discriminated by `type`. See the [Hydra docs](https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/managing-sessions) for the full event reference.
 
 ### Handshake
 
@@ -61,12 +61,12 @@ ws open
   ← { "type": "session.created", "session_id": "…" }
   → { "type": "session.configure", "session": {
         "instructions": "you are a friendly voice assistant.",
-        "voice": "leda",
+        "voice": "wren",
         "tools": [],
         "generate_initial_response": false
       }}
   ← { "type": "session.configured", "session": {
-        "voice": "leda",
+        "voice": "wren",
         "input_audio_format": "pcm16",
         "input_audio_sample_rate": 16000,
         "output_audio_format": "pcm16",
@@ -160,7 +160,7 @@ Codes: `invalid_request_error`, `invalid_audio`, `invalid_frame`, `tool_response
 src/app/
 ├── App.tsx                      ← shell: topbar, agent rail, orb, transcript, events, panel
 ├── page.tsx, layout.tsx, globals.css
-├── types.ts                     ← TypeScript mirror of hydra/events.py
+├── types.ts                     
 ├── lib/
 │   ├── hydra-client.ts          ← thin WebSocket wrapper
 │   └── audio.ts                 ← mic worklet + gapless playback

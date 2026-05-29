@@ -3,12 +3,12 @@
 import { AGENT_PRESETS, findPreset } from "@/app/agents/presets";
 
 const VOICES = [
-  { value: "leda", label: "Leda" },
-  { value: "aoede", label: "Aoede" },
-  { value: "autonoe", label: "Autonoe" },
-  { value: "charon", label: "Charon" },
-  { value: "fenrir", label: "Fenrir" },
-  { value: "zephyr", label: "Zephyr" },
+  { value: "wren", label: "Wren" },
+  { value: "sloane", label: "Sloane" },
+  { value: "marlowe", label: "Marlowe" },
+  { value: "reed", label: "Reed" },
+  { value: "knox", label: "Knox" },
+  { value: "tate", label: "Tate" },
 ];
 
 export interface ControlPanelProps {

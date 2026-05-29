@@ -6,11 +6,7 @@ import ControlPanel from "./components/ControlPanel";
 import EventsLog from "./components/EventsLog";
 import Orb from "./components/Orb";
 import Topbar from "./components/Topbar";
-import {
-  AGENT_PRESETS,
-  DEFAULT_AGENT_ID,
-  findPreset,
-} from "./agents/presets";
+import { AGENT_PRESETS, DEFAULT_AGENT_ID, findPreset } from "./agents/presets";
 import { useHydraSession } from "./hooks/useHydraSession";
 import { DEFAULT_HYDRA_WS_URL } from "./lib/hydra-client";
 
@@ -79,7 +75,10 @@ export default function App() {
       if (session.state.status === "open") {
         // reconnect so new tools/persona take effect
         session.disconnect();
-        setTimeout(() => doConnect(p.id, p.voice, p.instructions, p.speaksFirst), 250);
+        setTimeout(
+          () => doConnect(p.id, p.voice, p.instructions, p.speaksFirst),
+          250,
+        );
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -94,12 +93,7 @@ export default function App() {
   }, [agentId]);
 
   const doConnect = useCallback(
-    (
-      id?: string,
-      v?: string,
-      ins?: string,
-      first?: boolean,
-    ) => {
+    (id?: string, v?: string, ins?: string, first?: boolean) => {
       const p = findPreset(id || agentId);
       if (!apiKey.trim()) {
         alert(
@@ -245,13 +239,13 @@ function QuickStart({ wsUrl }: { wsUrl: string }) {
       </p>
       <ol className="list-decimal pl-5 space-y-2">
         <li>
-          Paste your <code className="text-ink-100">SMALLEST_API_KEY</code>{" "}
-          in the right panel.
+          Paste your <code className="text-ink-100">SMALLEST_API_KEY</code> in
+          the right panel.
         </li>
+        <li>Pick an agent on the left — or tweak the persona / voice.</li>
         <li>
-          Pick an agent on the left — or tweak the persona / voice.
+          Click <span className="text-ink-100">Connect</span> and start talking.
         </li>
-        <li>Click <span className="text-ink-100">Connect</span> and start talking.</li>
       </ol>
       <div>
         <div className="label">endpoint</div>
@@ -269,14 +263,14 @@ server → { "type": "response.output_audio.delta", "delta": "<b64 pcm16>" }
 …`}</pre>
       </div>
       <p className="text-ink-400">
-        Full event reference: see{" "}
+        Full event reference: see the{" "}
         <a
           className="text-ink-100 underline underline-offset-2 hover:text-ink-200"
-          href="https://github.com/smallest-inc/phonon-uv/blob/main/hydra/events.py"
+          href="https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/managing-sessions"
           target="_blank"
           rel="noreferrer"
         >
-          hydra/events.py
+          Hydra docs
         </a>
         .
       </p>

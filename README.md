@@ -24,7 +24,7 @@ Talk to Hydra in your browser, watch every WebSocket frame as it lands, and swit
 Hydra production endpoint:
 
 ```
-wss://api.smallest.ai/waves/v1/s2s?model=hydra&api_key=<SMALLEST_API_KEY>
+wss://api.smallest.ai/waves/v1/s2s?model=hydra-v1.1&api_key=<SMALLEST_API_KEY>
 ```
 
 The demo appends `?api_key=…` itself; paste just the key in the right-hand panel.
@@ -52,7 +52,7 @@ Your key is persisted to `localStorage` so you only have to enter it once per br
 
 ## Wire protocol — at a glance
 
-Every frame is JSON. Events are discriminated by `type`. See the [Hydra docs](https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/managing-sessions) for the full event reference.
+Every frame is JSON. Events are discriminated by `type`. See the [Hydra docs](https://docs.smallest.ai/models/speech-to-speech/managing-sessions) for the full event reference.
 
 ### Handshake
 
@@ -61,12 +61,12 @@ ws open
   ← { "type": "session.created", "session_id": "…" }
   → { "type": "session.configure", "session": {
         "instructions": "you are a friendly voice assistant.",
-        "voice": "wren",
+        "voice": "aria",
         "tools": [],
         "generate_initial_response": false
       }}
   ← { "type": "session.configured", "session": {
-        "voice": "wren",
+        "voice": "aria",
         "input_audio_format": "pcm16",
         "input_audio_sample_rate": 16000,
         "output_audio_format": "pcm16",
